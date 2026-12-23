@@ -1,6 +1,8 @@
 // SilverBullet 3.0.1 management UI only. No access to space code or APIs.
 (() => {
-  if (!document.querySelector('base[href="/.dashboard/"]')) return;
+  const central = location.pathname === '/.auth/central/login' &&
+    document.querySelector('base[href="/.auth/central/"]');
+  if (!central && !document.querySelector('base[href="/.dashboard/"]')) return;
   const words = {
     "Spaces": "空间",
     "Users": "用户",
@@ -254,7 +256,9 @@
     toggle.children[0].classList.toggle('active', zh);
     toggle.children[1].classList.toggle('active', !zh);
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
-    document.title = zh ? 'SilverBullet 管理面板' : 'SilverBullet Dashboard';
+    document.title = central
+      ? (zh ? 'SilverBullet 登录' : 'SilverBullet Login')
+      : (zh ? 'SilverBullet 管理面板' : 'SilverBullet Dashboard');
     const route = location.pathname.slice(new URL(document.baseURI).pathname.length);
     const heading = /^(|login|new|users|users\/new|profile|settings|status)\/?$/.test(route);
     for (const el of document.querySelectorAll(labels + ',h1')) {

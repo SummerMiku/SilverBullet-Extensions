@@ -1,0 +1,33 @@
+name: StudyMath checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run package
+      - name: Check the shell installer
+        run: |
+          mkdir "sample space"
+          sh scripts/install.sh "sample space"
+          test -f "sample space/Library/StudyMath.md"
+          test -f "sample space/Library/StudyMath/vendor/katex/katex.mjs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StudyMath
+          path: dist/StudyMath-*.zip
+          if-no-files-found: error

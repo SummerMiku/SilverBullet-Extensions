@@ -1,0 +1,14 @@
+{
+  "name": "silverbullet-extensions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Markdown editing extensions for SilverBullet",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test extensions/StudyMath/tests/normalize.test.mjs extensions/StudyMath/tests/paste.test.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

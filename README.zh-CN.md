@@ -4,6 +4,10 @@
 
 为 [SilverBullet](https://github.com/silverbulletmd/silverbullet) 编写的独立扩展集合。各插件可以单独安装，无需修改 SilverBullet 源码。
 
+## UILanguage · v0.1.0 测试版
+
+点击编辑器右上角的 **中 EN**，即时切换中文和英文。每个浏览器会按空间记住选择。将 [UILanguage](extensions/UILanguage/) 下的入口页面和同名目录复制到目标空间的 Library 目录，刷新后即可使用。下方的安装脚本仅安装 StudyMath。
+
 ## StudyMath · v0.1.0 测试版
 
 从 ChatGPT 或网页复制包含数学公式的段落后，StudyMath 会识别剪贴板中的 LaTeX，并把公式保存为可编辑的 Markdown。插件自带 KaTeX 和数学字体，渲染时无需访问外部 CDN。

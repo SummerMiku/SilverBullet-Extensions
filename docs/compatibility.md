@@ -8,6 +8,10 @@
 | Runtime | A space that permits Space Lua, JavaScript modules and Space Style |
 | Development | Node.js 20 or later. Node.js is unnecessary for manual installation. |
 
+## UILanguage
+
+Tested on SilverBullet Server 3.0.1-slim in desktop Chromium and simulated 320 and 390 pixel viewports. See the [language guide](../extensions/UILanguage/README.md) for translation coverage. The editor extension does not load on sign-in or server administration pages.
+
 ## Boundaries
 
 - Clipboard tests use reproducible HTML and text fixtures. ChatGPT and other sites can change their copied markup. A selection containing only pixels, SVG paths or visual glyphs has no reliable TeX source.

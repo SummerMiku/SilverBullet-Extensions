@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test extensions/StudyMath/tests/normalize.test.mjs extensions/StudyMath/tests/paste.test.mjs",
+    "test": "node --test extensions/StudyMath/tests/normalize.test.mjs extensions/StudyMath/tests/paste.test.mjs extensions/UILanguage/tests/translate.test.mjs",
     "package": "node scripts/package.mjs"
   }
 }

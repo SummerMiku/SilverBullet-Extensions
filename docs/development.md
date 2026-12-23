@@ -29,6 +29,10 @@ The test loads a control space and a second space containing the ZIP. It checks 
 
 Screenshots go to `output/playwright/`. Inspect them before replacing the curated examples in `docs/assets/studymath/`.
 
+## UILanguage
+
+The packager also writes an independent UILanguage ZIP in dist. The browser smoke test loads it in a separate space, checks both languages and persistence, tests narrow viewports, and verifies that pages named like interface labels retain their names. Keep human-readable UI strings in the locale module and restrict DOM matching to interface controls.
+
 ## Updating KaTeX
 
 Verify a pinned npm tarball against the registry integrity field. Copy the module, stylesheet, WOFF2 fonts and original license from that distribution. Update the manifest, compatibility table and notices together. Review all new third-party files before committing.

@@ -1,4 +1,4 @@
-name: StudyMath checks
+name: Extension checks
 
 on:
   push:
@@ -30,4 +30,9 @@ jobs:
         with:
           name: StudyMath
           path: dist/StudyMath-*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UILanguage
+          path: dist/UILanguage-*.zip
           if-no-files-found: error

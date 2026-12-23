@@ -1,5 +1,6 @@
 """Exercise the packaged extension on synthetic pages in a disposable container."""
 import json
+import runpy
 import subprocess
 import time
 import uuid
@@ -13,6 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'extensions/StudyMath/tests/fixtures'
 OUT = ROOT / 'output/playwright'
+LANGUAGE_TEST = runpy.run_path(str(ROOT / 'extensions/UILanguage/tests/browser.py'))
 IMAGE = 'ghcr.io/silverbulletmd/silverbullet:3.0.1-slim'
 
 
@@ -23,13 +25,16 @@ def docker(*args):
 def setup(folder):
     spaces = {}
     version = json.loads((ROOT / 'package.json').read_text())['version']
-    for name in ('before', 'after'):
+    for name in ('before', 'after', 'language'):
         spaces[str(uuid.uuid4())] = dict(
             name=name, folder='spaces/' + name, binding={'prefix': '/' + name},
             access='write', readOnly=False, indexPage='index',
             shell={'enabled': False, 'whitelist': []},
         )
         space = folder / 'spaces' / name
+        if name == 'language':
+            LANGUAGE_TEST['seed'](space, ROOT / 'dist' / f'UILanguage-v{version}.zip')
+            continue
         space.mkdir(parents=True)
         (space / 'Example.md').write_bytes((FIXTURES / 'demo.md').read_bytes())
     with zipfile.ZipFile(ROOT / 'dist' / f'StudyMath-v{version}.zip') as package:
@@ -103,6 +108,7 @@ def run_browser(base):
         page.wait_for_function("document.querySelectorAll('.katex').length === 13", timeout=15000)
         assert doc() == edited and page.locator('.katex-error').count() == 0
         print('PASS: text, HTML, TeX annotations, code, undo, redo and reload (13 equations)')
+        LANGUAGE_TEST['check'](browser, base, OUT)
         browser.close()
 
 

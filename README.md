@@ -8,6 +8,8 @@ A collection of independent extensions for [SilverBullet](https://github.com/sil
 
 Switch between Simplified Chinese and English with **中 EN** in the editor toolbar. The browser remembers your choice for each space. Copy the entry page and the matching folder from [UILanguage](extensions/UILanguage/) to your space’s Library directory. The installation scripts below are specific to StudyMath.
 
+Account login and the management Dashboard load separately. Try the [optional local Dashboard integration](extensions/UILanguage/README.md#dashboard) with a disposable admin account.
+
 ## StudyMath · v0.1.0 beta
 
 Paste an explanation from ChatGPT or a web page into SilverBullet and keep its equations editable. StudyMath renders inline and display math with a bundled copy of KaTeX. It can recover TeX from supported rich clipboard formats while leaving ordinary prose and code to SilverBullet.
